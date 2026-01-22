@@ -1,0 +1,77 @@
+{
+    "name": "server",
+    "version": "1.0.0",
+    "description": "base",
+    "author": "Piloian",
+    "license": "ISC",
+    "main": "index.ts",
+    "private": true,
+    "scripts": {
+        "build": "tsc && tsup",
+        "dev": "node --import=tsx --watch src/index.ts",
+        "prod": "pnpm build && node dist/index.js",
+        "check": "biome check --write",
+        "test": "vitest run",
+        "test:cov": "vitest run --coverage",
+        "play": "node --import=tsx --watch src/playground.ts"
+    },
+    "dependencies": {
+        "@asteasolutions/zod-to-openapi": "7.3.4",
+        "axios": "1.11.0",
+        "compression": "^1.8.1",
+        "cors": "2.8.5",
+        "dotenv": "17.2.0",
+        "express": "5.1.0",
+        "express-rate-limit": "8.0.1",
+        "file-type": "21.0.0",
+        "form-data": "4.0.4",
+        "helmet": "8.1.0",
+        "http-status-codes": "2.3.0",
+        "ioredis": "5.6.1",
+        "multer": "2.0.2",
+        "node-fetch": "3.3.2",
+        "nodemailer": "7.0.5",
+        "pino": "9.7.0",
+        "pino-http": "10.5.0",
+        "punycode": "2.3.1",
+        "swagger-ui-express": "5.0.1",
+        "uuid": "11.1.0",
+        "zod": "3.25.76"
+    },
+    "devDependencies": {
+        "@biomejs/biome": "2.1.2",
+        "@types/compression": "^1.8.1",
+        "@types/cors": "2.8.19",
+        "@types/express": "5.0.3",
+        "@types/multer": "^2.0.0",
+        "@types/nodemailer": "^6.4.17",
+        "@types/supertest": "6.0.3",
+        "@types/swagger-ui-express": "4.1.8",
+        "@vitest/coverage-v8": "3.2.4",
+        "concurrently": "^9.2.0",
+        "pino-pretty": "13.0.0",
+        "supertest": "7.1.4",
+        "tsup": "8.5.0",
+        "tsx": "4.20.3",
+        "typescript": "5.8.3",
+        "vite-tsconfig-paths": "5.1.4",
+        "vitest": "3.2.4"
+    },
+    "tsup": {
+        "entry": [
+            "src/index.ts"
+        ],
+        "outDir": "dist",
+        "format": [
+            "esm",
+            "cjs"
+        ],
+        "target": "es2020",
+        "sourcemap": true,
+        "clean": true,
+        "dts": true,
+        "splitting": true,
+        "skipNodeModulesBundle": true
+    },
+    "packageManager": "pnpm@10.28.1"
+}
